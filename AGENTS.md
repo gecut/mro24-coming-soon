@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project rules
+
+- `PROMPT.md` is the source of truth for scope and behaviour; `brand/` is the source of truth for visuals.
+- Code, identifiers and comments are in English. Everything a visitor sees is in Persian.
+- Use logical Tailwind utilities (`ps-`, `me-`, `start-`), never left/right ones.
+- Run `pnpm check` before calling anything done.
+- The app runs as one instance: no Redis, CMS, admin panel, authentication or SMS sending.

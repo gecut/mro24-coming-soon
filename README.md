@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# مستر اُ — صفحه‌ی «به‌زودی»
 
-## Getting Started
+یک صفحه‌ی فارسی که تا آماده شدن فروشگاه اینترنتی، شمارش معکوس نشان می‌دهد و شماره‌ی موبایل کسانی را که می‌خواهند خبردار شوند ثبت می‌کند.
 
-First, run the development server:
+## اجرای محلی
+
+پیش‌نیاز: Node.js 22.18 یا جدیدتر، pnpm و Docker.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+docker compose -f compose.dev.yaml up -d
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm dev
+```
 
-## Learn More
+اگر PostgreSQL دیگری روی سیستم شما پورت 5432 را گرفته است، پورت را در `compose.dev.yaml` و `DATABASE_URL` عوض کنید.
 
-To learn more about Next.js, take a look at the following resources:
+صفحه روی `http://localhost:3000` باز می‌شود. جدول پایگاه داده هنگام بالا آمدن سرور ساخته می‌شود.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+پیش از هر تحویل:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm check
+```
 
-## Deploy on Vercel
+پس از تغییر `src/db/schema.ts`، دستور `pnpm db:generate` را اجرا کنید و پوشه‌ی `drizzle` را هم در مخزن نگه دارید.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## متغیرهای محیطی
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| متغیر | توضیح |
+| --- | --- |
+| `DATABASE_URL` | نشانی اتصال PostgreSQL |
+| `SITE_URL` | نشانی عمومی همین صفحه (برای canonical و تصویر اشتراک‌گذاری) |
+| `COUNTDOWN_START` | آغاز شمارش؛ حلقه به ازای هر روز از این لحظه تا `LAUNCH_AT` یک قطعه دارد |
+| `LAUNCH_AT` | لحظه‌ی آماده شدن سایت؛ تاریخ و ساعت متن‌ها از همین ساخته می‌شود |
+| `SITE_LIVE` | `false` یا `true` |
+| `SHOP_URL` | نشانی فروشگاه برای دکمه‌ی «ورود به سایت» |
+
+تاریخ‌ها باید به شکل ISO همراه با اختلاف ساعت نوشته شوند، مثل `2027-01-02T10:00:00+03:30`.
+
+تغییر هر متغیر فقط به راه‌اندازی دوباره‌ی سرور نیاز دارد، نه build دوباره.
+
+### حالت‌های صفحه
+
+| شرط | آنچه دیده می‌شود |
+| --- | --- |
+| `SITE_LIVE=false` و پیش از `LAUNCH_AT` | شمارش معکوس و فرم |
+| `SITE_LIVE=false` و پس از `LAUNCH_AT` | حلقه‌ی بسته، پیام «داریم سایت را بالا می‌آوریم» و فرم |
+| `SITE_LIVE=true` | حلقه‌ی بسته و دکمه‌ی «ورود به سایت» |
+
+## استقرار در Dokploy
+
+1. یک سرویس PostgreSQL بسازید و نشانی آن را در `DATABASE_URL` بگذارید.
+2. یک Application با نوع Build برابر **Dockerfile** بسازید و این مخزن را به آن وصل کنید.
+3. متغیرهای محیطی بالا را وارد کنید (`SITE_LIVE=false`).
+4. دامنه را به پورت **3000** وصل کنید.
+5. تعداد replica را روی **1** نگه دارید. محدودیت تعداد درخواست در حافظه‌ی همین یک نمونه است و migration هم هنگام شروع سرور اجرا می‌شود.
+
+اگر migration ناموفق باشد، سرور متوقف می‌شود تا container دوباره راه بیفتد.
+
+برنامه نشانی IP بازدیدکننده را از آخرین مقدار `x-forwarded-for` می‌خواند؛ یعنی باید پشت یک پروکسی معتمد (Traefik) باشد.
+
+### روز راه‌اندازی
+
+فقط وقتی فروشگاه واقعاً روی `SHOP_URL` در دسترس است، `SITE_LIVE=true` بگذارید و سرویس را دوباره راه‌اندازی کنید. صفحه‌هایی که پس از صفر شدن شمارش باز مانده‌اند، خودشان تا یک دقیقه حالت جدید را نشان می‌دهند.
+
+## خروجی گرفتن از شماره‌ها
+
+```bash
+psql "$DATABASE_URL" -c "\copy (select phone, consented_at from coming_soon_subscribers where notified_at is null order by id) to 'subscribers.csv' csv header"
+```
+
+فایل خروجی داده‌ی شخصی است؛ آن را در مخزن قرار ندهید.
+
+## ساختار
+
+- `PROMPT.md`: محدوده و رفتار صفحه
+- `brand/`: لوگو و یادداشت‌های هویت بصری
+- `docs/DESIGN.md`: طرح بصری همین صفحه
+- فونت: وزیرمتن (مجوز در `src/fonts/OFL.txt`)

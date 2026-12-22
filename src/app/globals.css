@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* One light theme. This keeps the `dark:` classes of shadcn components inert. */
+@custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Two columns: wide screens, and phones held sideways. */
+@custom-variant wide {
+  @media (width >= 64rem),
+    (width >= 30rem) and (orientation: landscape) and (height <= 31.25rem) {
+    @slot;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The shortest phones held sideways: the copy gets the room the ring leaves. */
+@custom-variant squat {
+  @media (width >= 30rem) and (orientation: landscape) and (height <= 21.5rem) {
+    @slot;
+  }
+}
+
+/* A tall tablet, where the one-column text can grow with the ring. */
+@custom-variant roomy {
+  @media (width >= 48rem) and (width < 64rem) and (height >= 56.25rem) {
+    @slot;
+  }
+}
+
+/*
+ * Brand tokens, taken from brand/design.md. The green is the shop's, #0a7e53.
+ * `static` keeps every variable in :root, so scripts can read them.
+ */
+@theme static {
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+  --color-muted-foreground: #52525b;
+  --color-surface: #f4f4f5;
+  --color-surface-soft: #fafafa;
+  --color-brand: #0a7e53;
+  --color-brand-strong: #07623f;
+  --color-gold: #efb13b;
+  --color-track: #d3e7dd;
+  --color-danger: #b91c1c;
+
+  /* Names that the shadcn components expect. */
+  --color-primary: var(--color-brand);
+  --color-primary-foreground: #ffffff;
+  --color-ring: var(--color-brand);
+  --color-input: transparent;
+  --color-border: transparent;
+  --color-destructive: var(--color-danger);
+
+  --radius-lg: 0.75rem;
+  --radius-field: 0.9375rem;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-brand), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Everything is sized in rem, so large screens scale as one. */
+  @media (width >= 100rem) and (height >= 56.25rem) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.75;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * The padding of the page. It never goes under a notch, a rounded corner or
+ * the home indicator (`viewport-fit=cover` is set in layout.tsx). The insets
+ * are physical, so the sides are too. `--column` is the width left for the
+ * one column; the ring may grow to it and no further.
+ */
+@utility page-shell {
+  --pad-x: 1.5rem;
+  --pad-y: 1.5rem;
+  --pad-left: max(var(--pad-x), env(safe-area-inset-left));
+  --pad-right: max(var(--pad-x), env(safe-area-inset-right));
+  --column: min(28rem, 100vw - var(--pad-left) - var(--pad-right));
+
+  padding: max(var(--pad-y), env(safe-area-inset-top) + 0.75rem)
+    var(--pad-right) max(var(--pad-y), env(safe-area-inset-bottom) + 0.75rem)
+    var(--pad-left);
+
+  @variant wide {
+    --pad-x: clamp(1.5rem, 4vw, 2.5rem);
+    --pad-y: clamp(0.5rem, 3svh, 2rem);
+  }
+}
+
+/*
+ * The entrance. Each part rises into place, one step after the other, in
+ * reading order. Only `from` is set and the fill is `backwards`, so a part
+ * keeps no transform once it has arrived: a leftover transform would trap
+ * the `fixed` confetti canvas inside the form.
+ */
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 0.625rem;
+  }
+}
+
+/* `enter-3` is the fourth part to arrive. */
+@utility enter-* {
+  animation: enter 450ms var(--ease-brand) calc(--value(integer) * 80ms)
+    backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* The ring draws itself, clockwise from 12 o'clock, as the second step. */
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: 0;
+    visibility: visible;
+  }
+  to {
+    stroke-dashoffset: -1;
+    visibility: hidden;
+  }
+}
+
+@utility animate-ring-draw {
+  animation: ring-draw 1100ms cubic-bezier(0.65, 0, 0.35, 1) 80ms both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
