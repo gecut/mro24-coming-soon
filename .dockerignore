@@ -1,0 +1,36 @@
+# Dokploy writes the service variables to .env next to the Dockerfile, and Next.js
+# copies .env into its standalone output. Keep it out, or secrets end up in the image.
+.env*
+*.pem
+
+# Exported phone numbers
+*.csv
+
+# Rebuilt inside the image
+node_modules
+.next
+out
+build
+coverage
+next-env.d.ts
+*.tsbuildinfo
+
+# Not needed for the build
+.git
+.github
+.gitignore
+.dockerignore
+Dockerfile
+compose*.yaml
+.claude
+.enola
+.vscode
+.idea
+.vercel
+**/.DS_Store
+*.md
+biome.json
+components.json
+brand
+docs
+tests
