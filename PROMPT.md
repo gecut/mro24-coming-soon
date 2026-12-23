@@ -47,7 +47,6 @@ The letter O of Mr. O is a ring that completes itself.
       ┃ روز مانده┃
        ╰─ ━━━ ─╯
   به‌زودی از مستر اُ آنلاین خرید کن
-  از {date}، ساعت {time} شروع می‌کنیم
 
    one line about the SMS
  [ mobile number  | خبرم کن ]
@@ -62,9 +61,9 @@ Use these strings exactly. `{date}` and `{time}` come from `LAUNCH_AT`, so they 
 |---|---|
 | Brand bar (grey ground, as wide as the field; logo on the right, Latin name from the left edge) | Mr.O in the brand green, and under it Hyper Market in grey |
 | Headline | به‌زودی از مستر اُ آنلاین خرید کن |
-| Date line | از {date}، ساعت {time} شروع می‌کنیم |
+| Date line (not shown; for screen readers only) | از {date}، ساعت {time} شروع می‌کنیم |
 | Centre of the ring | {days} روز مانده; on the last day {hours} ساعت مانده, then {minutes} دقیقه مانده |
-| SMS line (justified) | شماره‌ات رو بنویس. همین که سایت باز شد، یه پیامک بهت می‌دیم. |
+| SMS line | شماره‌ات رو بنویس. به محض شروع فعالیت وب‌سایت، بهت پیامک می‌دیم. |
 | Input label | شماره موبایل |
 | Placeholder | شماره موبایل |
 | Button | خبرم کن |
@@ -80,7 +79,7 @@ Use these strings exactly. `{date}` and `{time}` come from `LAUNCH_AT`, so they 
 | Page title | خرید اینترنتی از مستر اُ |
 | Meta description | از {date} می‌تونی از سایت مستر اُ خرید کنی. شماره‌ات رو بنویس تا با پیامک خبرت کنیم. In the live state: the live headline. |
 
-The voice is plain and friendly, and speaks to one person («تو»). In one column everything is centred, the page keeps clear of the safe areas with at least 1.5rem at the sides, and it never scrolls: the ring shrinks instead. In two columns text is aligned to the start. With the current date the date line reads: «از پنجشنبه ۱۰ دی، ساعت ۱۰ صبح شروع می‌کنیم». Build the date from `Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran" }).formatToParts()`, because the default order of the parts is wrong for a sentence.
+The page is the brand green with white text; the brand bar, the field and messages are white islands on it. The ring is kept small (at most 16rem in one column, 24rem in two) so the text has room. The voice is plain and friendly, and speaks to one person («تو»). In one column everything is centred, the page keeps clear of the safe areas with at least 1.5rem at the sides, and it never scrolls: the ring shrinks instead. In two columns text is aligned to the start. With the current date the date line reads: «از پنجشنبه ۱۰ دی، ساعت ۱۰ صبح شروع می‌کنیم». Build the date from `Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran" }).formatToParts()`, because the default order of the parts is wrong for a sentence.
 
 ### States
 

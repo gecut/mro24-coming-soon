@@ -14,23 +14,26 @@ decorative labels.
 
 ## Palette
 
+The page is the brand green. Text on it is white. The brand bar, the field and the
+messages are white islands, with dark text.
+
 | Token | Value | Use | Contrast |
 |---|---|---|---|
-| `background` | `#FFFFFF` | page; the logo file has a white ground | |
-| `foreground` | `#111111` | text, digits | 18.88:1 on white, 17.18:1 on surface |
-| `muted-foreground` | `#52525B` | labels, placeholder | 7.73:1 on white, 7.03:1 on surface |
-| `surface` | `#F4F4F5` | form field | |
-| `surface-soft` | `#FAFAFA` | brand bar; close to the page, so it sets the brand apart quietly | |
-| `brand` | `#0A7E53` | the shop's green: finished days, button, focus, `Mr.O` | 5.09:1 on white, 4.88:1 on surface-soft, white on it 5.09:1 |
-| `brand-strong` | `#07623F` | button hover | white on it 7.43:1 |
-| `gold` | `#EFB13B` | the cart: today's segment, confetti | 1.91:1 on white |
-| `track` | `#D3E7DD` | days to come; dark enough that the whole O reads on day one | decorative |
-| `danger` | `#B91C1C` | form errors | 6.47:1 on white |
+| `background` | `#0C2A20` | page, browser bars (`theme-color`), safe areas | |
+| `foreground` | `#FFFFFF` | text, digits, finished days of the ring, focus outline | 15.35:1 on background |
+| `surface` | `#FFFFFF` | brand bar, form field, success and error messages | |
+| `ink` | `#111111` | text on surface | 18.88:1 |
+| `muted-foreground` | `#52525B` | `Hyper Market`, placeholder (on surface only) | 7.73:1 |
+| `brand` | `#0C2A20` | `Mr.O`, button on the field | white on it 15.35:1 |
+| `brand-strong` | `#071C15` | button hover | white on it 17.71:1 |
+| `gold` | `#EFB13B` | today's segment, confetti | 8.06:1 on background |
+| `track` | white at 24% | days to come | decorative |
+| `danger` | `#B91C1C` | error text, always on a white ground; inner ring of the field | 6.47:1 on white |
 
-**Which green.** The owner set the main green to `#0A7E53`, the green of the shop
-interface. The logo file itself is still drawn in `#426F2E`, so the logo and the ring
-are two different greens until the logo is redrawn. `track` is a light tint of the
-same green.
+**Which green.** The owner chose a deep bottle green, `#0C2A20`, from two reference
+swatches (`#0F241D` and `#001E19`): dark and rich, but still clearly green. The logo
+file keeps its own lighter green (`#426F2E`) on the white brand bar. The gold of the
+cart stands out strongly on the dark ground.
 
 **Gold is never text** and never the only carrier of information: the number of days and
 the launch date are written out.
@@ -64,16 +67,15 @@ The logo and the Latin name share one bar on `surface-soft`, as wide as the fiel
 its corners: the logo at the start, and at the far end, from the bar's left edge,
 `Mr.O` in `brand`, weight 800, with `Hyper Market` in `muted-foreground` under it. The
 bar sets the brand apart from the message. Text is aligned to the start on
-two columns, so each line begins on the edge of the field, and the SMS line is
-justified. In one column all text is centred.
+two columns, so each line begins on the edge of the field. In one column all text is
+centred. The date line is not shown; screen readers still get it.
 
 One column of at most 28rem, in this order: brand bar, ring, headline, date line, SMS
 line, form. Everything is centred on one line, text included, with one gap
-(`clamp(1rem, 3.5svh, 2rem)`) between the four groups. The page is exactly as tall as
+(`clamp(1.25rem, 4.5svh, 2.75rem)`) between the four groups. The page is exactly as tall as
 the screen (`100svh`) and never scrolls: the ring has the only row that gives way,
-`minmax(0, column width)`. So the ring is as wide as the form where the screen is tall
-enough (342px at 390×844) and shrinks where it is not (185px at 320×568, 107px at
-320×480).
+`minmax(0, min(column width, 16rem))`. The ring is kept smaller than the form so the
+text has room (256px at 390×844) and shrinks further on a short screen.
 
 The page keeps at least 1.5rem from each side and from top and bottom, and never less
 than the safe area (`viewport-fit=cover` with `env(safe-area-inset-*)`), so nothing
@@ -93,7 +95,8 @@ Two columns (the `wide` variant: from 1024px, and on phones held sideways):
 
 The page is right to left: the copy column (logo, headline, date, form) is on the
 right and the ring is on the left. The two columns have the same width, at most 30rem,
-and the copy is centred on the ring. The ring fills its column: `min(100%, 62svh)`.
+and the copy is centred on the ring. The ring sits in the middle of its column:
+`min(100%, 52svh, 24rem)`.
 
 Phones held sideways use the two columns from 480px wide. On the shortest ones (up to
 344px tall) the ring takes only its own width and the copy gets the rest.
@@ -135,4 +138,4 @@ With `prefers-reduced-motion`, no entrance and no confetti run, and digits chang
 - No gradient text, gradients, glass, particles, eyebrow labels or emoji.
 - What would fit any coming soon page was removed: a progress bar under the headline,
   a footer, social links.
-- One theme, light, as in `design.md`.
+- One theme: the brand green.

@@ -111,6 +111,7 @@ export function Countdown({
       <div className="w-full wide:[grid-area:copy]">
         {/* The no-break space keeps the name on one line. */}
         <Headline>به‌زودی از مستر&nbsp;اُ آنلاین خرید کن</Headline>
+        {/* The date is not shown; `description` carries it to screen readers. */}
         {isOver ? timeUp : description}
       </div>
     </>

@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 
 /**
- * The ring, in the same place in every state. In one column it takes the
- * height that the rest of the page leaves, up to the width of the text and
- * the form. In two columns it fills its column, which is as wide as the other.
+ * The ring, in the same place in every state. It is kept smaller than the
+ * text around it, so the text has room. In one column it takes the height
+ * that the rest of the page leaves, up to 16rem. In two columns it sits in
+ * the middle of its column, which is as wide as the other.
  */
 export function RingStage({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-full w-full items-center justify-center [container-type:size] wide:aspect-square wide:h-auto wide:w-[min(100%,62svh)] squat:w-[62svh] wide:self-center wide:justify-self-center wide:[grid-area:timer]">
+    <div className="flex h-full w-full items-center justify-center [container-type:size] wide:aspect-square wide:h-auto wide:w-[min(100%,52svh,24rem)] squat:w-[52svh] wide:self-center wide:justify-self-center wide:[grid-area:timer]">
       <div className="@container relative size-[min(100cqw,100cqh)]">
         {children}
       </div>

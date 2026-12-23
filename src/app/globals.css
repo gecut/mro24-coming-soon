@@ -26,19 +26,21 @@
 }
 
 /*
- * Brand tokens, taken from brand/design.md. The green is the shop's, #0a7e53.
+ * Brand tokens, taken from brand/design.md. The green is a deep bottle green, #0c2a20, chosen by the owner.
  * `static` keeps every variable in :root, so scripts can read them.
  */
 @theme static {
-  --color-background: #ffffff;
-  --color-foreground: #111111;
+  /* The page is the brand green. Text on it is white. */
+  --color-background: #0c2a20;
+  --color-foreground: #ffffff;
+  /* White islands on the green: the brand bar, the field, messages. */
+  --color-surface: #ffffff;
+  --color-ink: #111111;
   --color-muted-foreground: #52525b;
-  --color-surface: #f4f4f5;
-  --color-surface-soft: #fafafa;
-  --color-brand: #0a7e53;
-  --color-brand-strong: #07623f;
+  --color-brand: #0c2a20;
+  --color-brand-strong: #071c15;
   --color-gold: #efb13b;
-  --color-track: #d3e7dd;
+  --color-track: rgb(255 255 255 / 0.24);
   --color-danger: #b91c1c;
 
   /* Names that the shadcn components expect. */
@@ -61,6 +63,8 @@
 
 @layer base {
   html {
+    /* Also behind the safe areas and when the page is pulled past its edge. */
+    background-color: var(--color-background);
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
   }
@@ -78,7 +82,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid var(--color-foreground);
     outline-offset: 3px;
   }
 }

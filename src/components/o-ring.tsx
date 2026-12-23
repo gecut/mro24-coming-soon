@@ -39,14 +39,14 @@ export function ORing({ segments }: { segments?: number[] }) {
               {fill > 0 && (
                 <path
                   d={arc(from, from + length * fill)}
-                  className={fill < 1 ? "stroke-gold" : "stroke-brand"}
+                  className={fill < 1 ? "stroke-gold" : "stroke-foreground"}
                 />
               )}
             </g>
           );
         })
       ) : (
-        <circle cx="50" cy="50" r={RADIUS} className="stroke-brand" />
+        <circle cx="50" cy="50" r={RADIUS} className="stroke-foreground" />
       )}
       {/*
        * A cover in the page colour that retracts clockwise. A mask would be

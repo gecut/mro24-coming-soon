@@ -56,10 +56,10 @@ export default function Page() {
 
   return (
     <main
-      className={`page-shell mx-auto grid h-svh w-full max-w-6xl grid-cols-[minmax(0,28rem)] grid-rows-[auto_minmax(0,var(--column))] content-center justify-center justify-items-center gap-y-[clamp(1rem,3.5svh,2rem)] text-center wide:h-auto wide:min-h-svh wide:grid-cols-[repeat(2,minmax(0,30rem))] wide:justify-items-start wide:gap-x-[clamp(2rem,8vw,6rem)] wide:gap-y-[clamp(0.75rem,3svh,1.5rem)] wide:text-start squat:grid-cols-[minmax(0,1fr)_auto] squat:gap-y-2 ${rows}`}
+      className={`page-shell mx-auto grid h-svh w-full max-w-6xl grid-cols-[minmax(0,28rem)] grid-rows-[auto_minmax(0,min(var(--column),16rem))] content-center justify-center justify-items-center gap-y-[clamp(1.25rem,4.5svh,2.75rem)] text-center wide:h-auto wide:min-h-svh wide:grid-cols-[repeat(2,minmax(0,30rem))] wide:justify-items-start wide:gap-x-[clamp(2rem,8vw,6rem)] wide:gap-y-[clamp(0.75rem,3.5svh,2rem)] wide:text-start squat:grid-cols-[minmax(0,1fr)_auto] squat:gap-y-2 ${rows}`}
     >
       {/* A bar as wide as the field: the logo at the start, the name at the end. */}
-      <header className="enter-0 flex w-full items-center justify-center gap-3 rounded-field wide:justify-between bg-surface-soft p-2 pe-4 squat:p-1.5 squat:pe-3 roomy:p-3 roomy:pe-5 lg:p-3 lg:pe-5 wide:[grid-area:logo]">
+      <header className="enter-0 flex w-full items-center justify-center gap-3 rounded-field wide:justify-between bg-surface p-2 pe-4 squat:p-1.5 squat:pe-3 roomy:p-3 roomy:pe-5 lg:p-3 lg:pe-5 wide:[grid-area:logo]">
         <Image
           src={logo}
           alt="مستر اُ"
@@ -90,7 +90,7 @@ export default function Page() {
             <div className="enter-1 absolute inset-0 flex items-center justify-center">
               <Button
                 asChild
-                className="h-[clamp(3.5rem,13cqw,4.25rem)] rounded-field px-[clamp(1.75rem,7cqw,2.5rem)] font-bold text-[clamp(1.125rem,4.2cqw,1.375rem)] hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:ring-0"
+                className="h-[clamp(3.5rem,13cqw,4.25rem)] rounded-field bg-surface px-[clamp(1.75rem,7cqw,2.5rem)] font-bold text-[clamp(1.125rem,4.2cqw,1.375rem)] text-brand hover:bg-surface/90 focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:ring-0"
               >
                 <a href={env.SHOP_URL}>ورود به سایت</a>
               </Button>
@@ -107,11 +107,8 @@ export default function Page() {
             start={env.COUNTDOWN_START}
             target={env.LAUNCH_AT}
             description={
-              <p className={line}>
-                <span className="whitespace-nowrap">از {date}،</span>{" "}
-                <span className="whitespace-nowrap">
-                  ساعت {time} شروع می‌کنیم
-                </span>
+              <p className="sr-only">
+                از {date}، ساعت {time} شروع می‌کنیم
               </p>
             }
             timeUp={

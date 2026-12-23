@@ -10,7 +10,7 @@ export default function ConfettiBurst() {
   useEffect(() => {
     const styles = getComputedStyle(document.documentElement);
     confetti.current?.fire({
-      colors: ["--color-brand", "--color-gold"].map((name) =>
+      colors: ["--color-foreground", "--color-gold"].map((name) =>
         styles.getPropertyValue(name).trim(),
       ),
       particleCount: 90,

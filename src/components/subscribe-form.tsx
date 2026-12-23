@@ -45,24 +45,29 @@ const WRAPPER = "relative w-full wide:[grid-area:form]";
 /**
  * The line above the field. An error takes its place, in the same cell, so
  * the form keeps its height and the page never grows past the screen.
- * Centred in one column. In two, justified to the edges of the field.
+ * Its two lines are balanced, so neither is stretched nor left short.
  */
 function Prompt({ error }: { error?: string }) {
   return (
     <div className="mb-3 grid">
       <p
         aria-hidden={error ? true : undefined}
-        className={`enter-4 col-start-1 row-start-1 text-balance text-muted-foreground wide:text-justify lg:text-lg ${error ? "invisible" : ""}`}
+        className={`enter-4 col-start-1 row-start-1 text-balance lg:text-lg ${error ? "invisible" : ""}`}
       >
-        شماره‌ات رو بنویس. همین که سایت باز شد، یه پیامک بهت می‌دیم.
+        شماره‌ات رو بنویس. به محض شروع فعالیت وب‌سایت، بهت پیامک می‌دیم.
       </p>
       <p
         id="phone-error"
         role="alert"
-        className="col-start-1 row-start-1 self-end text-balance text-danger lg:text-lg"
+        className="col-start-1 row-start-1 self-end text-balance text-danger text-sm"
       >
         {error ? (
-          <span key={error} className="enter-0 block">
+          // Red on the green page cannot be read, so the error has its own
+          // white ground.
+          <span
+            key={error}
+            className="enter-0 inline-block rounded-lg bg-surface px-3 py-0.5"
+          >
             {error}
           </span>
         ) : null}
@@ -104,7 +109,7 @@ export function SubscribeForm() {
         <output
           ref={success}
           tabIndex={-1}
-          className="enter-0 col-start-1 row-start-1 block self-center text-balance rounded-field bg-surface px-4 py-4 font-bold focus-visible:outline-hidden"
+          className="enter-0 col-start-1 row-start-1 block self-center text-balance rounded-field bg-surface px-4 py-4 font-bold text-ink focus-visible:outline-hidden"
         >
           <span className="block">ثبت شد.</span>{" "}
           <span className="block font-normal">
@@ -137,7 +142,7 @@ export function SubscribeForm() {
     <form action={action} onSubmit={validate} noValidate className={WRAPPER}>
       <Prompt error={code ? ERRORS[code] : undefined} />
 
-      <div className="enter-5 flex gap-2 rounded-field bg-surface p-1.5 transition-shadow duration-200 ease-brand has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-brand has-[input[aria-invalid=true]]:ring-2 has-[input[aria-invalid=true]]:ring-danger! has-[input[aria-invalid=true]:focus-visible]:ring-4">
+      <div className="enter-5 flex gap-2 rounded-field bg-surface p-1.5 text-ink transition-shadow duration-200 ease-brand has-[input:focus-visible]:ring-4 has-[input:focus-visible]:ring-foreground/45 has-[input[aria-invalid=true]]:inset-ring-2 has-[input[aria-invalid=true]]:inset-ring-danger">
         <label htmlFor="phone" className="sr-only">
           شماره موبایل
         </label>

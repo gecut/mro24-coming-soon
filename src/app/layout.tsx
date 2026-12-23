@@ -12,6 +12,8 @@ const brandFont = localFont({
 
 export const viewport: Viewport = {
   colorScheme: "light",
+  // The browser's own bars take the green of the page.
+  themeColor: "#0c2a20",
   // The page may reach the edges of the screen; `page-shell` keeps clear of them.
   viewportFit: "cover",
 };
